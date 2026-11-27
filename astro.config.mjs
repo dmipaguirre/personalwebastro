@@ -22,10 +22,10 @@ if (publicSiteUrl) {
 export default defineConfig({
   site,
   redirects: {
-    '/post/post-1': '/post/basic-linux-commands',
-    '/post/post-2': '/post/responsive-web-design',
-    '/post/post-3': '/post/hamburger-menu',
-    '/post/post-4': '/post/scroll-infinito',
-    '/post/post-5': '/post/css-inset-property',
+    '/post/post-1': '/post/tecnologia/basic-linux-commands',
+    '/post/post-2': '/post/tecnologia/responsive-web-design',
+    '/post/post-3': '/post/tecnologia/hamburger-menu',
+    '/post/post-4': '/post/tecnologia/scroll-infinito',
+    '/post/post-5': '/post/tecnologia/css-inset-property',
   },
 });

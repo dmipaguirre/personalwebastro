@@ -10,22 +10,15 @@ interface Props {
   type?: "website" | "article";
   publishedTime?: string;
   robots?: "index, follow" | "noindex, follow";
+  lang?: "en" | "es";
 }
 
-const {
-  pageTitle,
-  description,
-  image,
-  imageAlt,
-  type,
-  publishedTime,
-  robots,
-} = Astro.props;
+const { lang = "en" } = Astro.props;
 import "@/styles/global.css";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -46,9 +39,7 @@ import "@/styles/global.css";
 		<main>
 			<slot />
 		</main>
-		<footer>
-			<Footer />
-		</footer>
+		<Footer />
 		<script is:inline>
 			try {
 				const savedTheme = localStorage.getItem("theme");

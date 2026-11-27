@@ -280,7 +280,7 @@ const styleVars = [
         controls.update();
         renderer.render(scene, camera);
 
-        if (introPivot) requestRender();
+        if (introPivot || controls.autoRotate) requestRender();
       };
 
       const start = () => {

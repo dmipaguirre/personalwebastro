@@ -20,7 +20,7 @@ const ariaLabel = `Leer: ${title} — por ${author}`;
     <span class="row-index" aria-hidden="true">{padIndex(index)}.</span>
     <time datetime={frontmatter.publishDate}>{dateLabel}</time>
   </span>
-  <span class="row-title" title={title}>{title}</span>
+  <span class="row-title" title={title} lang={frontmatter.lang}>{title}</span>
   {titleCategory && <span class="row-tag">{titleCategory}</span>}
   <span class="row-go">
     <span class="row-go__text">Leer</span>
@@ -94,7 +94,7 @@ const ariaLabel = `Leer: ${title} — por ${author}`;
     white-space: nowrap;
     background: var(--folder-tag);
     color: var(--folder-ink);
-    font-family: var(--font-text);
+    font-family: var(--font-title);
     font-size: var(--fs-eyebrow);
     font-weight: 700;
     text-transform: uppercase;
@@ -109,7 +109,7 @@ const ariaLabel = `Leer: ${title} — por ${author}`;
     align-items: center;
     gap: 0.35rem;
     justify-self: end;
-    font-family: var(--font-text);
+    font-family: var(--font-title);
     font-size: var(--fs-eyebrow);
     font-weight: 700;
     text-transform: uppercase;

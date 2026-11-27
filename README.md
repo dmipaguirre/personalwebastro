@@ -12,14 +12,14 @@ Personal portfolio of Miguel Páez, built with [Astro](https://astro.build). A s
 - 📝 **Markdown Blog** - Articles written in Markdown, grouped into categories and rendered with a dedicated layout
 - 🗂️ **Folder-style Blog Directory** - Categories shown as stacked folders with staggered tabs, a CSS-only radio switch, hover lift for background folders and a "bring to front" transition
 - 🍞 **Breadcrumbs in Articles** - `Blog / Category / Title` navigation; the category crumb returns to the same folder in `/blog` via a `#hash`
-- 🔤 **Custom Typography** - Self-hosted Jost, Inter, Allison and Fira Code fonts (woff2, preloaded)
+- 🔤 **Custom Typography** - Self-hosted Antonio, Inter, Allison and Fira Code fonts (woff2, preloaded)
 
 ## 🏗️ Project Structure
 
 ```
 /
 ├── public/                      # Static assets served as-is
-│   ├── fonts/                   # Self-hosted woff2 fonts (Jost, Inter, Allison, Fira Code)
+│   ├── fonts/                   # Self-hosted woff2 fonts (Antonio, Inter, Allison, Fira Code)
 │   ├── icons/                   # Icon assets
 │   ├── images/                  # Images (AVIF) used by articles and cards
 │   ├── models/                  # 3D models (fido.glb, rendered in the hero)
@@ -46,11 +46,11 @@ Personal portfolio of Miguel Páez, built with [Astro](https://astro.build). A s
 │   │   ├── SectionSkill.astro   # Skills section
 │   │   ├── Seo.astro            # Meta tags, Open Graph, Twitter Cards, canonical
 │   │   └── VoxelViewer.astro    # Three.js GLB viewer (lazy, self-disposing)
-│   ├── content/
-│   │   └── content.config.ts    # Content collection "post" (Zod schema, glob loader)
+│   ├── content.config.ts        # Content collection "post" (glob loader)
 │   ├── data/
 │   │   ├── blogCategories.ts    # Category config, titleCategory map and getCategoryKey()
-│   │   └── blogPosts.ts         # getAllPosts(), formatPostDate(), padIndex(), PostEntry/PostFrontmatter (+ legacy static data)
+│   │   ├── blogPosts.ts         # Validated article lookup and date helpers
+│   │   └── postSchema.ts        # Shared frontmatter validation and defaults
 │   ├── layouts/
 │   │   ├── Layout.astro         # Main layout: head, SEO, navbar, footer, theme boot
 │   │   └── BlogLayout.astro     # Layout for individual blog posts (SEO, meta, breadcrumbs)
@@ -76,10 +76,10 @@ Personal portfolio of Miguel Páez, built with [Astro](https://astro.build). A s
 ## 🗄️ Content & Data
 
 - **Blog articles** live as Markdown files in `src/pages/post/<categoria>/*.md`, so each file generates its own route at `/post/<categoria>/<slug>` and declares its layout (`BlogLayout.astro`) in the frontmatter.
-- **Frontmatter schema** (validated in `src/content/content.config.ts`): `title`, `publishDate`, `description` are required; `author`, `icon`, `readingTime`, `titleCategory`, `image` and `sizeLayout` (`wide` | `tall` | `featured`) have sensible defaults or are optional.
-- `BlogDirectory.astro` discovers articles at build time with `import.meta.glob`, sorts them by `publishDate` and groups them into categories (`idiomas`, `tecnologia`, `escritos` — only non-empty folders are rendered). Category titles, headlines and the `titleCategory` map live in `src/data/blogCategories.ts`, shared with `BlogLayout.astro` so breadcrumb labels always match the directory.
+- **Frontmatter schema**: `src/data/postSchema.ts` validates the listing, individual layouts and the collection configured in `src/content.config.ts`. `title`, `publishDate` and `description` are required; `author`, `readingTime` and `lang` have defaults, while `titleCategory`, `image` and `sizeLayout` are optional. Use `lang: es` for Spanish articles.
+- `getAllPosts()` discovers and validates articles at build time with `import.meta.glob`, then sorts them by `publishDate`. `BlogDirectory.astro` groups them into categories (`idiomas`, `tecnologia`, `escritos` — only non-empty folders are rendered). The folder in the article URL identifies its category; `titleCategory` supplies the visible label.
 - **Folder stage**: each category is a self-contained `.folder-unit` (tab + body) stacked with depth layers (`z-index` 10/20/30). Tabs are staggered left/center/right; a hidden radio per folder (`name="blog-folder"`) drives the selection with pure CSS (`:checked ~`). Only background folders lift on hover; clicking one brings it to front with a transition. Tabs rotate to the right edge below 768px.
-- **Article rows** (`ArticleCard.astro`) use a 12-column grid: index + date, truncated title, category tag and "Leer →", with a subtle horizontal shift on hover. Card size comes only from the explicit `sizeLayout` metadata — never from the article's index.
+- **Article rows** (`ArticleCard.astro`) show the index, date, truncated title, category tag and "Leer →", with a subtle horizontal shift on hover. The legacy `sizeLayout` field does not change their presentation.
 - **Breadcrumbs**: `BlogLayout.astro` builds `Blog / <category> / <title>` from the frontmatter. The category crumb links to `/blog/#<category>`; a small script in `BlogDirectory.astro` reads the hash on load and selects that folder.
 
 ## 🛠️ Available Commands
@@ -108,7 +108,8 @@ All commands are run from the root of the project (package manager: **pnpm**):
 ## Production URL
 
 Set `PUBLIC_SITE_URL` to the final HTTPS origin before deploying. Astro uses it
-to generate canonical and social metadata URLs.
+to generate canonical and social metadata URLs. Pages without a configured image
+omit social image tags rather than referencing a missing default image.
 
 ```bash
 PUBLIC_SITE_URL=https://example.com pnpm build
@@ -123,10 +124,10 @@ responses.
 
 Defined as CSS variables in `src/styles/global.css`:
 
-- **Light theme**: primary `#8A4600`, text `#0e0d0d`, background `#f1ede9`
+- **Light theme**: primary `#994d00`, text `#0e0d0d`, background `#e7e5de`
 - **Dark theme** (`.darkmode`): primary `#f59e0b`, text `#ebe4e4`, background `#0f0f0f`
 - **Fonts**:
-  - Jost (Headings)
+  - Antonio (Headings)
   - Inter (Body text)
   - Allison (Accent text)
   - Fira Code (Code)

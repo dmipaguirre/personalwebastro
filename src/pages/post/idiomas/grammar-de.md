@@ -1,6 +1,7 @@
 ---
 layout: ../../../layouts/BlogLayout.astro
 title: 'Tiempos verbales en alemán'
+lang: es
 publishDate: '2026-08-27'
 description: 'Una guía rápida y eficaz para aprender los tiempos verbales del alemán'
 author: 'Miguel Páez'

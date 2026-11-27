@@ -1,29 +1,27 @@
-export interface PostFrontmatter {
-  title: string;
-  description: string;
-  author: string;
-  publishDate: string;
-  readingTime: string;
-  sizeLayout?: "wide" | "tall" | "featured";
-  titleCategory?: string;
-  image?: {
-    url: string;
-    alt: string;
-  };
-}
+import type { z } from "astro/zod";
+import { postSchema } from "./postSchema";
+
+export type PostFrontmatter = z.infer<typeof postSchema>;
 
 export interface PostEntry {
   frontmatter: PostFrontmatter;
   url: string;
 }
 
-const postFiles = import.meta.glob<PostEntry>("../pages/post/**/*.md", {
-  eager: true,
-});
+const postFiles = import.meta.glob<{ frontmatter: unknown; url: string }>(
+  "../pages/post/**/*.md",
+  { eager: true },
+);
 
 export function getAllPosts(): PostEntry[] {
-  return Object.values(postFiles)
-    .filter((post) => post?.frontmatter)
+  return Object.entries(postFiles)
+    .map(([path, post]) => {
+      const parsed = postSchema.safeParse(post.frontmatter);
+      if (!parsed.success) {
+        throw new Error(`Invalid frontmatter in ${path}: ${parsed.error.message}`);
+      }
+      return { url: post.url, frontmatter: parsed.data };
+    })
     .sort(
       (a, b) =>
         new Date(b.frontmatter.publishDate).getTime() -
@@ -38,37 +36,5 @@ export function padIndex(n: number): string {
 export function formatPostDate(iso: string): string {
   const d = new Date(iso);
   if (isNaN(d.getTime())) return iso;
-  return `${padIndex(d.getDate())}·${padIndex(d.getMonth() + 1)}·${String(d.getFullYear()).slice(-2)}`;
+  return `${padIndex(d.getUTCDate())}·${padIndex(d.getUTCMonth() + 1)}·${String(d.getUTCFullYear()).slice(-2)}`;
 }
-
-export interface BlogPost {
-  id: number;
-  title: string;
-  description: string;
-  slug: string;
-  icon: string;
-}
-
-export const blogPosts: BlogPost[] = [
-  {
-    id: 1,
-    title: "Comandos Básicos - Linux",
-    description: "En esta entrada te explicaré los comandos básicos de Linux.",
-    slug: "comandos-basicos-linux",
-    icon: "brand-ubuntu"
-  },
-  {
-    id: 2,
-    title: "Introducción a Git",
-    description: "Aprende los fundamentos de Git para el control de versiones.",
-    slug: "introduccion-git",
-    icon: "brand-git"
-  },
-  {
-    id: 3,
-    title: "Conceptos de Docker",
-    description: "Entiende los conceptos básicos de Docker y contenedores.",
-    slug: "conceptos-docker",
-    icon: "brand-docker"
-  }
-];

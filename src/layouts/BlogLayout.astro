@@ -2,21 +2,22 @@
 import Layout from "./Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { categoryConfig, getCategoryKey } from "../data/blogCategories";
+import { postSchema } from "../data/postSchema";
 
-const { frontmatter } = Astro.props;
-const categoryKey = getCategoryKey(frontmatter.titleCategory);
+const frontmatter = postSchema.parse(Astro.props.frontmatter);
+const categoryKey = getCategoryKey(frontmatter.titleCategory, Astro.url.pathname);
 const breadcrumbs = [
   { label: "Blog", href: "/blog/" },
   { label: categoryConfig[categoryKey]?.title ?? categoryKey, href: `/blog/#${categoryKey}` },
   { label: frontmatter.title },
 ];
 const timeValue = frontmatter.readingTime;
-const regardingTimeText = timeValue
-  ? `${timeValue} min to read`
-  : "4 min to read";
+const regardingTimeText = frontmatter.lang === "es"
+  ? `${timeValue} min de lectura`
+  : `${timeValue} min to read`;
 const publishedDate = new Date(frontmatter.publishDate);
 const publishedTime = publishedDate.toISOString();
-const publishedDateText = new Intl.DateTimeFormat("en-US", {
+const publishedDateText = new Intl.DateTimeFormat(frontmatter.lang === "es" ? "es-ES" : "en-US", {
   day: "numeric",
   month: "long",
   year: "numeric",
@@ -31,6 +32,7 @@ const publishedDateText = new Intl.DateTimeFormat("en-US", {
   imageAlt={frontmatter.image?.alt || undefined}
   type="article"
   publishedTime={publishedTime}
+  lang={frontmatter.lang}
 >
   <article class="blog-content">
     <section class="blog-header">

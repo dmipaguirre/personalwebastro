@@ -28,11 +28,14 @@ export const categoryMap: Record<string, string> = {
   "Linux": "tecnologia",
   "CSS Responsive": "tecnologia",
   "CSS Hamburger": "tecnologia",
-  "Css": "tecnologia",
+  "CSS": "tecnologia",
   "CSS Animation": "tecnologia",
   "Idiomas": "idiomas",
 };
 
-export function getCategoryKey(titleCategory?: string): string {
-  return titleCategory ? categoryMap[titleCategory] || "tecnologia" : "tecnologia";
+export function getCategoryKey(titleCategory?: string, url?: string): string {
+  const folder = url?.split("/").filter(Boolean)[1];
+  if (folder && Object.hasOwn(categoryConfig, folder)) return folder;
+  if (titleCategory && categoryMap[titleCategory]) return categoryMap[titleCategory];
+  throw new Error(`Unknown blog category: ${titleCategory ?? url ?? "(missing)"}`);
 }

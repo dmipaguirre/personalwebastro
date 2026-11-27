@@ -1,21 +1,21 @@
 # AGENTS.md - Personal Web Astro
 
 ## Stack
-- **Framework**: Astro 5.x
+- **Framework**: Astro 7.x
 - **Package Manager**: pnpm (not npm)
 - **Language**: TypeScript (strict mode)
 - **Styling**: Plain CSS with CSS variables (no preprocessor)
 
 
 ## Project Structure
-- Blog posts: MDX files in `src/post/*.mdx` (not a content collection; allow embedding Astro components)
-- Blog data helper: `src/data/blogPosts.ts` (`getAllPosts()`, `formatPostDate()`, `PostEntry`/`PostFrontmatter` types)
-- Blog listing: `src/pages/blog/index.astro` (grid + styles, renders `ArticleCard` for each post) → route `/blog`
-- Blog article: `src/pages/post/[slug].astro` (dynamic `getStaticPaths`, wraps MDX content with `BlogLayout`) → route `/post/:slug`
-- Article preview: `src/components/blog/ArticleCard.astro` (presentational only, no styles; receives `post: PostEntry`)
+- Blog posts: Markdown files in `src/pages/post/<categoria>/*.md`, using `BlogLayout.astro` through frontmatter
+- Blog data helper: `src/data/blogPosts.ts` (`getAllPosts()`, `formatPostDate()`, `PostEntry`/`PostFrontmatter` types); shared validation: `src/data/postSchema.ts`
+- Blog listing: `src/pages/blog.astro` renders `BlogDirectory.astro` → route `/blog`
+- Blog articles: file-based routes → `/post/<categoria>/<slug>`
+- Article preview: `src/components/blog/ArticleCard.astro` (receives `post: PostEntry`)
 - Article layout: `src/layouts/BlogLayout.astro` (full post rendering, SEO, meta)
 - SEO component: `src/components/Seo.astro` (handles meta tags, Open Graph, Twitter Cards, and canonical URLs using `Astro.site`)
-- Legacy: `src/components/SectionBlog.astro` retained as backup (no longer used by `/blog`)
+- Content collection configuration: `src/content.config.ts`
 - Components: `src/components/*.astro`
 - Layouts: `src/layouts/Layout.astro`, `BlogLayout.astro`
 - Styles: `src/styles/global.css` (CSS variables for theming)
@@ -24,9 +24,8 @@
 - `@/*` maps to `src/*` (configured in tsconfig.json)
 
 ## Important Config
-- **Site URL**: `astro.config.mjs` sets `site` from `PUBLIC_SITE_URL` env var (`https://` only, no creds/query/hash). Set it before deploying: `PUBLIC_SITE_URL=https://yourdomain.com pnpm build`.
-- **Integrations**: `@astrojs/mdx` enabled in `astro.config.mjs:35`; all posts are `.mdx` so they can embed Astro components.
-- **Legacy redirects**: `astro.config.mjs:27` maps `/post/post-1` … `/post/post-5` to canonical slugs (generate static redirect pages; also configure 301 at hosting).
+- **Site URL**: `astro.config.mjs` sets `site` from `PUBLIC_SITE_URL` (`http://` or `https://`, no creds/query/hash). Use the final HTTPS origin for deployment.
+- **Legacy redirects**: `astro.config.mjs` maps `/post/post-1` … `/post/post-5` to canonical category routes (also configure 301 at hosting).
 
 ## Restricciones
 - **Package Manager**: pnpm (not npm)
@@ -37,14 +36,14 @@
 
 ## Tareas pendientes
 
-[] Construir un componente que será la landing que agrupará las categorías de los blog (en este caso, tecnología y lenguajes). Sería BlogDirectory.astro:
+[x] Construir un componente que será la landing que agrupará las categorías de los blog (en este caso, tecnología y lenguajes). Sería BlogDirectory.astro:
     BlogLanding
     ├── título del tema
     ├── descripción del tema
     ├── título de sección: “Últimos artículos”
     └── BlogGrid
-[] Completar el componente ArticleCard.astro que pintará un único cuadro de un artículo
-[] BlogGrid.astro coloca muchas tarjetas en cuadrícula. Su única resposabilidad es el diseño de la cuadrícula
+[x] Completar el componente ArticleCard.astro que pintará un único cuadro de un artículo
+[x] BlogGrid.astro presenta las tarjetas dentro del visor desplazable
     logGrid
     ├── ArticleCard: Terminal Linux
     ├── ArticleCard: CSS Grid
@@ -60,7 +59,7 @@ Mejora la sección del blog existente para que presente artículos almacenados e
 
 1. Inspecciona la estructura actual del proyecto y revisa, como mínimo:
    - La página que monta el blog.
-   - `src/components/SectionBlog.astro`.
+   - Los componentes existentes en `src/components/blog/`.
    - `src/layouts/Layout.astro`.
    - La configuración actual de Astro y de las colecciones de contenido.
    - Uno o varios archivos Markdown representativos.
@@ -75,7 +74,7 @@ Mejora la sección del blog existente para que presente artículos almacenados e
 
 - Markdown es la fuente del contenido editorial.
 - Los metadatos del *frontmatter* proporcionan la información necesaria para mostrar las tarjetas.
-- `SectionBlog.astro` se encarga de obtener, ordenar y representar la colección de artículos y de definir la composición de la cuadrícula.
+- `src/data/blogPosts.ts` obtiene y ordena los artículos; `BlogDirectory.astro` los agrupa y `BlogGrid.astro` presenta el listado.
 - Un componente reutilizable de tarjeta controla el marcado y la presentación de cada artículo.
 - Las páginas individuales muestran el artículo completo; las tarjetas muestran únicamente una vista previa.
 

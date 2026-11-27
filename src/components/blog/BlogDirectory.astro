@@ -8,7 +8,7 @@ import type { PostEntry } from "../../data/blogPosts";
 const postsByCategory: Record<string, PostEntry[]> = {};
 
 for (const post of getAllPosts()) {
-  const categoryKey = getCategoryKey(post.frontmatter.titleCategory);
+  const categoryKey = getCategoryKey(post.frontmatter.titleCategory, post.url);
   if (!postsByCategory[categoryKey]) {
     postsByCategory[categoryKey] = [];
   }
@@ -107,37 +107,13 @@ const slotNames = ["left", "center", "right"];
     pointer-events: none;
   }
 
-  .theme-white {
-    --folder-bg: var(--color-white);
-    --folder-ink: var(--color-ink);
-    --folder-accent: var(--color-orange);
-    --folder-muted: var(--color-stone);
-    --folder-edge-highlight: rgb(255 255 255 / 0.95);
-    --scroll-thumb: color-mix(in srgb, var(--color-orange) 35%, transparent);
-    --scroll-track: color-mix(in srgb, var(--color-orange) 8%, transparent);
-  }
-
-  .theme-orange {
-    --folder-bg: var(--color-orange);
-    --folder-ink: var(--color-ink);
-    --folder-accent: var(--color-ink);
-    --folder-muted: color-mix(in srgb, var(--color-ink) 72%, transparent);
-    --folder-edge-highlight: rgb(255 255 255 / 0.28);
-    --scroll-thumb: color-mix(in srgb, var(--color-ink) 45%, transparent);
-    --scroll-track: color-mix(in srgb, var(--color-ink) 12%, transparent);
-  }
-
-  .theme-black {
-    --folder-bg: var(--color-ink);
-    --folder-ink: var(--color-cream);
-    --folder-accent: var(--color-orange);
-    --folder-muted: var(--color-stone);
-    --folder-edge-highlight: rgb(255 255 255 / 0.12);
-    --scroll-thumb: color-mix(in srgb, var(--color-orange) 55%, transparent);
-    --scroll-track: rgb(255 255 255 / 0.08);
-  }
-
   .folder-unit {
+    --folder-ink: var(--color-text);
+    --folder-accent: var(--color-primary);
+    --folder-muted: color-mix(in srgb, var(--color-text) 75%, var(--folder-bg));
+    --folder-edge-highlight: color-mix(in srgb, var(--color-text) 12%, transparent);
+    --scroll-thumb: color-mix(in srgb, var(--color-primary) 55%, transparent);
+    --scroll-track: color-mix(in srgb, var(--color-text) 10%, transparent);
     --folder-rule: color-mix(in srgb, var(--folder-ink) 16%, transparent);
     --folder-wash: color-mix(in srgb, var(--folder-ink) 7%, transparent);
     --folder-tag: color-mix(in srgb, var(--folder-ink) 12%, transparent);
@@ -152,6 +128,18 @@ const slotNames = ["left", "center", "right"];
     transition:
       transform 0.42s var(--ease-out),
       filter 0.42s var(--ease-out);
+  }
+
+  .theme-white {
+    --folder-bg: color-mix(in srgb, var(--color-bgsecondary) 80%, var(--color-bg));
+  }
+
+  .theme-orange {
+    --folder-bg: color-mix(in srgb, var(--color-primary) 12%, var(--color-bg));
+  }
+
+  .theme-black {
+    --folder-bg: color-mix(in srgb, var(--color-text) 8%, var(--color-bg));
   }
 
   .folder-unit:has(> .folder-state:checked) {
@@ -376,7 +364,7 @@ const slotNames = ["left", "center", "right"];
   }
 
   .folder-scroll-hint {
-    font-family: var(--font-text);
+    font-family: var(--font-title);
     font-size: var(--fs-eyebrow);
     font-weight: 700;
     letter-spacing: 0.12em;
