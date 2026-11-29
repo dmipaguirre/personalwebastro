@@ -1,0 +1,248 @@
+<section class="projects" aria-labelledby="projects-title">
+  <header class="projects-heading">
+    <p class="eyebrow">Web development</p>
+    <h1 id="projects-title">Projects</h1>
+  </header>
+
+  <article class="project" aria-labelledby="pseudopython-title">
+    <div class="project-info">
+      <p class="project-category">Python reference / Web app</p>
+      <h2 id="pseudopython-title">PseudoPython</h2>
+      <p class="project-description">
+        A Spanish-language Python reference for exploring data structures,
+        methods and loops, with clear explanations and practical code examples.
+      </p>
+      <a
+        class="project-link"
+        href="https://pseudopython.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit website: PseudoPython (opens in a new tab)"
+      >
+        Visit website
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M7 17 17 7M7 7h10v10"></path>
+        </svg>
+      </a>
+    </div>
+
+    <figure class="project-demo">
+      <div class="demo-window">
+        <div class="demo-toolbar">
+          <span class="demo-address">pseudopython.vercel.app</span>
+          <span class="project-status">In production</span>
+        </div>
+        <video
+          data-project-demo
+          controls
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster="/media/webpython-while-poster.webp"
+          width="1920"
+          height="1080"
+          aria-label="PseudoPython demo: exploring while loops and code examples"
+        >
+          <source src="/media/webpython-while-demo.mp4" type="video/mp4" />
+          <a href="/media/webpython-while-demo.mp4">Download the PseudoPython demo</a>
+        </video>
+      </div>
+    </figure>
+  </article>
+</section>
+
+<script>
+  const demo = document.querySelector<HTMLVideoElement>("[data-project-demo]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (demo) {
+    const syncPlayback = () => {
+      demo.autoplay = !reducedMotion.matches;
+
+      if (reducedMotion.matches) {
+        demo.pause();
+      } else {
+        demo.muted = true;
+        void demo.play().catch(() => {
+          demo.autoplay = false;
+        });
+      }
+    };
+
+    syncPlayback();
+    reducedMotion.addEventListener("change", syncPlayback);
+  }
+</script>
+
+<style>
+  .projects {
+    width: 100%;
+    max-width: var(--page-max-width);
+    margin: var(--page-margin);
+    padding: var(--page-pad-y) var(--page-pad-x);
+    color: var(--color-text);
+  }
+
+  .projects-heading {
+    margin-bottom: 2.5rem;
+  }
+
+  .eyebrow {
+    margin-bottom: 1rem;
+    color: var(--color-primary);
+    font-family: var(--font-title);
+    font-size: var(--fs-eyebrow);
+    font-weight: 700;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: var(--fs-display);
+    line-height: var(--leading-display);
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    align-items: center;
+    gap: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent);
+  }
+
+  .project-info,
+  .project-demo {
+    min-width: 0;
+  }
+
+  .project-category {
+    margin-bottom: 1rem;
+    color: var(--color-primary);
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    letter-spacing: normal;
+  }
+
+  h2 {
+    font-size: clamp(2.4rem, 4vw, 3.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .project-description {
+    max-width: 48ch;
+    margin: 1.5rem 0 2rem;
+    font-size: var(--fs-md);
+    line-height: 1.65;
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 48px;
+    padding: 0.8rem 1.15rem;
+    border: 1px solid var(--color-primary);
+    border-radius: 0.5rem;
+    background: var(--color-primary);
+    color: var(--color-bg);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .project-link:hover {
+    background: transparent;
+    color: var(--color-primary);
+  }
+
+  .demo-window {
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-text) 16%, transparent);
+    border-radius: 18px;
+    background: var(--color-bgsecondary);
+    box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--color-text) 22%, transparent);
+  }
+
+  .demo-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+    font-size: 0.7rem;
+  }
+
+  .demo-address {
+    font-family: var(--font-code);
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .project-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .project-status::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: var(--color-ink);
+  }
+
+  video:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: -3px;
+  }
+
+  @media (width < 900px) {
+    .project {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  @media (width < 600px) {
+    .projects {
+      margin-top: 6rem;
+    }
+
+    .projects-heading {
+      margin-bottom: 2rem;
+    }
+
+    .project {
+      padding-top: 2rem;
+    }
+  }
+</style>

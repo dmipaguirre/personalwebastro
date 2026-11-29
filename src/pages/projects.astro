@@ -1,11 +1,11 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import ProjectsPlaceholder from "@/components/ProjectsPlaceholder.astro";
+import Projects from "@/components/Projects.astro";
 const pageTitle = "Projects";
-const description = "Upcoming case studies about Miguel Páez's work in accessible web development, Astro, and Python automation.";
-
+const description =
+  "Explore PseudoPython, Miguel Páez's Spanish-language Python reference with explanations and code examples for data structures, methods and loops.";
 ---
 
-<Layout pageTitle={pageTitle} description={description} robots="noindex, follow">
-    <ProjectsPlaceholder />
+<Layout pageTitle={pageTitle} description={description}>
+    <Projects />
 </Layout>
